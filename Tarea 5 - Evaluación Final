@@ -1,6 +1,11 @@
+import time
+from collections import deque
+
 UMBRAL_PRESION_ALTA_BAR = 5.0
 MAX_MUESTRAS_HISTORIAL = 15000
 
+patron_base = [1.2, 3.4, 5.6, 2.1, 4.5] * 3000
+historial_presion = deque(patron_base, maxlen=MAX_MUESTRAS_HISTORIAL)
 
 def evaluar_histeresis_presion(
     lectura_actual: float,
@@ -16,9 +21,11 @@ def evaluar_histeresis_presion(
         return f"ALERTA: Presión alta ({lectura_actual:.2f} bar > {umbral_alta:.1f} bar)"
     return f"ESTABLE: Presión hidráulica estable ({lectura_actual:.2f} bar)"
 
+t_inicio = time.perf_counter()
+resultado = evaluar_histeresis_presion(6.2, historial_presion)
+t_fin = time.perf_counter()
 
-if __name__ == "__main__":
-    patron_base = [1.2, 3.4, 5.6, 2.1, 4.5] * 3000
-    historial_presion = deque(patron_base, maxlen=MAX_MUESTRAS_HISTORIAL)
-    print(evaluar_histeresis_presion(6.2, historial_presion))
-EOF
+tiempo_ms = (t_fin - t_inicio) * 1000
+tiempo_us = (t_fin - t_inicio) * 1_000_000
+print(resultado)
+print(f"Tiempo de CPU: {tiempo_ms:.4f} ms ({tiempo_us:.2f} µs) | Muestras: {len(historial_presion)}")
