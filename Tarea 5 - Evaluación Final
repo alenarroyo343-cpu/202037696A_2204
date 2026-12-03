@@ -1,14 +1,3 @@
-# 1. Clona el repositorio común del grupo (reemplaza GRUPO_XX por el de tu equipo)
-git clone https://github.com/ORGANIZACION_O_USUARIO/202037696_GrupoXX.git
-cd 202037696_GrupoXX
-
-# 2. Crea y cámbiate a tu rama de trabajo (ej. rama/est3 o tu rama asignada)
-git checkout -b rama/est3
-
-# 3. Guarda tu código refactorizado del Escenario 3 en un archivo dentro del proyecto
-cat << 'EOF' > histeresis_presion.py
-from collections import deque
-
 UMBRAL_PRESION_ALTA_BAR = 5.0
 MAX_MUESTRAS_HISTORIAL = 15000
 
@@ -33,8 +22,3 @@ if __name__ == "__main__":
     historial_presion = deque(patron_base, maxlen=MAX_MUESTRAS_HISTORIAL)
     print(evaluar_histeresis_presion(6.2, historial_presion))
 EOF
-
-# 4. Prepara, confirma y publica tu aporte en GitHub
-git add histeresis_presion.py
-git commit -m "Refactoriza monitoreo de histeresis de presion bajo PEP 8 (Escenario 3)"
-git push -u origin rama/est3
