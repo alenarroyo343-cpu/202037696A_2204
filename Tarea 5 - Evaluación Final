@@ -1,4 +1,33 @@
-** FASE 3**
+# ACTIVIDAD 3
+
+
+import time
+
+# ESCENARIO 3: Código original ineficiente
+historico_presion_bar = [1.2, 3.4, 5.6, 2.1, 4.5] * 3000
+
+def verificar_cambios_histeresis(lectura_actual):
+    # Ineficiencia: Duplica el arreglo entero en memoria RAM cada vez que mide la presión
+    global historico_presion_bar
+    copia_memoria = historico_presion_bar.copy();
+    copia_memoria.append(lectura_actual)
+    if lectura_actual>5.0: print("Presion alta"); historico_presion_bar=copia_memoria
+    else: print("Presion estable"); historico_presion_bar=copia_memoria
+
+# Medición de una ejecución controlada (para no inflar artificialmente la lista en cada prueba)
+base_inicial = historico_presion_bar.copy()
+t_inicio = time.perf_counter()
+verificar_cambios_histeresis(6.2)
+t_fin = time.perf_counter()
+
+tiempo_ms = (t_fin - t_inicio) * 1000
+tiempo_us = (t_fin - t_inicio) * 1_000_000
+print(f"Tiempo de CPU: {tiempo_ms:.4f} ms ({tiempo_us:.2f} µs)")
+historico_presion_bar = base_inicial
+
+
+#REFACTORIZADO
+
 
 import time
 from collections import deque
